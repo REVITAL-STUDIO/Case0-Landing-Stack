@@ -1,26 +1,60 @@
+import {
+  Archive,
+  Bell,
+  Brain,
+  Calendar,
+  FileText,
+  FolderTree,
+  Hand,
+  LandPlot,
+  Puzzle,
+  Search,
+  ShieldCheck,
+  ShieldHalf,
+} from 'lucide-react'
 import Image from 'next/image'
 import FeatureHighlight from './FeatureHighlight'
 
 const features = [
   {
+    url: '/security.png',
+    header: 'Secure Communications & Compliance',
+    text: 'End-to-end encryption, stays in your Microsoft 365 environment, and compliance-ready archiving to protect privilege and simplify audits.',
+    icons: [
+      { icon: ShieldHalf, summary: 'Encrypted Data' },
+      { icon: Archive, summary: 'Archiving & Retention' },
+      { icon: ShieldCheck, summary: 'Privilege Safe' },
+    ],
+  },
+  {
     url: '/copilot.png',
-    header: 'Lost in email threads?',
-    text: 'Your AI legal assistant inside Outlook. Summarize long chains, draft quick responses, and pull key facts like dates or deadlines instantly. Stop scrolling—Copilot highlights what matters in seconds.',
+    header: 'AI-Powered Insights & Document Processing',
+    text: 'Get instant summaries of long threads and attachments. Ask questions like "Show me emails discussing settlement for Case X". OCR makes every scan searchable.',
+    icons: [
+      { icon: Brain, summary: 'AI Summaries' },
+      { icon: Search, summary: 'Smart Search' },
+      { icon: FileText, summary: 'OCR Scans' },
+    ],
   },
   {
     url: '/cases.png',
-    header: 'Handle inbox chaos',
-    text: 'Detects case names, clients, and matter numbers automatically, filing emails into the right folder. Your inbox stays organized by case—without you lifting a finger.',
+    header: 'Intelligent Categorization & Case Management',
+    text: 'Automatically sorts emails into the right case or client folder, creates new matters on the fly, and learns from your corrections.',
+    icons: [
+      { icon: FolderTree, summary: 'Smart Folders' },
+      { icon: Puzzle, summary: 'Learns Your Cases' },
+      { icon: LandPlot, summary: 'Priority Sorting' },
+    ],
   },
   {
-    url: '/notifications.png',
-    header: 'Never miss a deadline',
-    text: 'Smart reminders flag critical filings and opposing counsel updates. case0 ensures you never overlook a deadline hidden in your inbox.',
-  },
-  {
-    url: '/attorney.png',
-    header: 'Cut admin overload',
-    text: 'From client follow-ups to scheduling and invoice reminders, case0 drafts the routine responses so you can review and send in seconds—saving hours every week.',
+    url: '/notification.png',
+    header: 'Notifications & Reminders',
+    text: 'Critical filings and time-sensitive requests trigger alerts and reminders so nothing slips through.',
+    icons: [
+      { icon: Bell, summary: 'Critical Alerts' },
+      { icon: Calendar, summary: 'Deadline Tracking' },
+      { icon: Hand, summary: 'Action Reminders' },
+    ],
   },
 ]
 
@@ -32,7 +66,7 @@ export default function Features() {
         data-scroll-class="is-in"
         data-scroll-speed="0.03"
         data-scroll-repeat
-        className="flex flex-col gap-6 text-center relative mx-auto  mt-[4rem] show"
+        className="flex flex-col gap-6 text-center relative mx-auto   mt-[4rem] show"
       >
         <Image
           src="/featurelogo.png"
@@ -41,9 +75,8 @@ export default function Features() {
           height={100}
           className="object-contain mx-auto mb-4 "
         />
-        <h1 className="flex flex-col w-full  mx-auto text-2xl xl:text-4xl text-center">
-          <span className="">SMART FEATURES BUILT</span> FOR THE WAY LAWYERS
-          WORK
+        <h1 className="flex flex-col w-full  mx-auto xl:text-4xl text-2xl mt-8 text-center font-bold">
+          SMART FEATURES BUILT FOR THE WAY LAWYERS WORK
         </h1>
       </div>
 
@@ -54,6 +87,7 @@ export default function Features() {
             highlightURL={feature.url}
             header={feature.header}
             text={feature.text}
+            icons={feature.icons}
           />
         ))}
       </div>

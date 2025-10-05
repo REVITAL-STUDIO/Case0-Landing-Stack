@@ -13,8 +13,8 @@ export default function Banner() {
               data-scroll-class="is-in"
               src="/logo-white.png"
               alt="lawbox"
-              width={200}
-              height={200}
+              width={125}
+              height={125}
               className=" object-contain mb-8 show"
             />
           </div>
@@ -23,7 +23,7 @@ export default function Banner() {
             data-scroll-speed="0.08"
             data-scroll-repeat
             data-scroll-class="is-in"
-            className="xl:text-4xl text-2xl tracking-widest  uppercase text-center show"
+            className="xl:text-4xl text-2xl tracking-widest font-bold uppercase text-center show"
           >
             Built for Attorneys, Inspired by Experience
           </h3>
@@ -32,7 +32,7 @@ export default function Banner() {
             data-scroll-speed="0.05"
             data-scroll-repeat
             data-scroll-class="is-in"
-            className="xl:text-base mt-[2%]  text-center text-sm show leading-6"
+            className="xl:text-base mt-[2%]  text-center text-base show leading-[2rem]"
           >
             Lawyers spend hours lost in inboxes, juggling deadlines and client
             communications with tools never built for legal work. We&apos;re

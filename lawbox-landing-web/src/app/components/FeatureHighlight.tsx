@@ -1,15 +1,23 @@
+import { LucideIcon } from 'lucide-react'
 import Image from 'next/image'
+
+type FeatureIcon = {
+  icon: LucideIcon
+  summary: string
+}
 
 type FeatureHighlightProps = {
   highlightURL: string
   header: string
   text: string
+  icons: FeatureIcon[]
 }
 
 export default function FeatureHighlight({
   highlightURL,
   header,
   text,
+  icons,
 }: FeatureHighlightProps) {
   return (
     <>
@@ -26,15 +34,31 @@ export default function FeatureHighlight({
           <Image
             src={highlightURL}
             alt="features"
-            width={600}
-            height={600}
-            className="rounded-2xl shadow-xl mx-auto"
+            width={500}
+            height={500}
+            className="rounded-2xl  mx-auto object-contain"
           />
           <div className="xl:w-1/2 w-full text-center xl:text-left">
-            <h2 className="mt-8 xl:mt-0 xl:text-3xl text-2xl w-3/4 mx-auto xl:mx-0">
+            <h2 className="mt-8 xl:mt-0 xl:text-3xl text-2xl  font-bold mx-auto xl:mx-0">
               {header}
             </h2>
             <p className="text-base mt-16 leading-8">{text}</p>
+            <div className="flex justify-between mt-16">
+              {icons.map(({ icon: Icon, summary }, i) => (
+                <div
+                  key={i}
+                  className="transform z-10 transition-transform duration-300 flex flex-col gap-y-6 ease-in-out xl:hover:scale-110"
+                >
+                  {' '}
+                  <div className="border-2 rounded-full flex justify-center items-center w-14 h-14 mx-auto ">
+                    <Icon width={30} height={30} />
+                  </div>
+                  <span className="text-sm font-medium text-gray-300">
+                    {summary}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

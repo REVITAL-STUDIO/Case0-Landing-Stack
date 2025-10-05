@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function CTABanner() {
   return (
-    <div className="w-full  text-white flex flex-col xl:p-8 p-4 xl:h-screen">
+    <div className="w-full  text-white flex flex-col justify-center items-center  p-4 h-[800px]">
       <div
         data-scroll
         data-scroll-class="is-in"
@@ -22,26 +22,26 @@ export default function CTABanner() {
           data-scroll-class="is-in"
           data-scroll-speed="0.05"
           data-scroll-repeat
-          className="xl:text-4xl text-2xl w-full uppercase tracking-widest show "
+          className="xl:text-4xl text-2xl font-bold w-full uppercase tracking-widest show "
         >
-          Revolutionize Your Law Firm&apos;s Inbox
-          <br />— Securely and Efficiently
+          Bank-Grade Security. Lawyer-Level Control
         </h3>
         <p
           data-scroll
           data-scroll-class="is-in"
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="text-base mt-[2%]  xl:px-80 show leading-6 "
+          className="text-base mt-[2%]  xl:px-32 show leading-[2rem] tracking-wider"
         >
-          Transform the way your firm manages email.{' '}
-          <span className="font-medium text-lg">case0</span> organizes case
-          correspondence automatically, flags critical deadlines, and protects
-          sensitive client data. No more missed filings or inbox chaos — just
-          faster, safer workflows built for attorneys.
+          Your client data is sacred. Case0 protects privilege with end-to-end
+          encryption using TLS in transit and AES-256 at rest, combined with
+          secure Microsoft 365 integration and compliance-ready archiving. AI
+          stays entirely within your firm&apos;s environment. Your emails remain
+          on your servers and are processed under strict confidentiality
+          safeguards. You stay in control at every step. Case0 provides
+          intelligent suggestions and you decide what to trust and act on.
         </p>
       </div>
-      <div className="relative pb-8 pl-24 max-w-6xl mt-[6%]"></div>
     </div>
   )
 }
