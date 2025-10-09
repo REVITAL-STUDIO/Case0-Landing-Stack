@@ -39,14 +39,14 @@ export default function Hero() {
   return (
     <section
       ref={scope}
-      className="tracking-widest min-h-screen flex flex-col justify-center items-center xl:px-8 "
+      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8 "
     >
-      <div className="text-white mt-[6%] mb-[2%]  text-center -z-10 px-8">
+      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 px-8">
         <h1
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center reveal mt-8"
+          className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center reveal xl:mt-8"
         >
           Supercharge your inbox{' '}
         </h1>
@@ -62,7 +62,7 @@ export default function Hero() {
       </div>
       <div
         data-scroll
-        data-scroll-speed="0.5"
+        data-scroll-speed="0.4"
         data-scroll-repeat
         className=" relative  mx-auto -z-10"
       >

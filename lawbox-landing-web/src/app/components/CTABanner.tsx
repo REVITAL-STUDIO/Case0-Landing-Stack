@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function CTABanner() {
   return (
-    <div className="w-full  text-white flex flex-col justify-center items-center  p-4 h-[800px]">
+    <div className="w-full  text-white flex flex-col justify-center items-center  p-4 ">
       <div
         data-scroll
         data-scroll-class="is-in"
@@ -31,7 +31,7 @@ export default function CTABanner() {
           data-scroll-class="is-in"
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="text-base mt-[2%]  xl:px-32 show leading-[2rem] tracking-wider"
+          className="text-base xl:px-32 show leading-[2rem] tracking-wider"
         >
           Your client data is sacred. Case0 protects privilege with end-to-end
           encryption using TLS in transit and AES-256 at rest, combined with

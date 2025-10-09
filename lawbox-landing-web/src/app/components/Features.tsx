@@ -66,7 +66,7 @@ export default function Features() {
         data-scroll-class="is-in"
         data-scroll-speed="0.03"
         data-scroll-repeat
-        className="flex flex-col gap-6 text-center relative mx-auto   mt-[4rem] show"
+        className="flex flex-col gap-6 text-center relative mx-auto   mt-[8rem] show"
       >
         <Image
           src="/featurelogo.png"
@@ -80,7 +80,7 @@ export default function Features() {
         </h1>
       </div>
 
-      <div className="flex flex-col justify-center mt-[5rem]">
+      <div className="flex flex-col justify-center mt-[2rem]">
         {features.map((feature) => (
           <FeatureHighlight
             key={feature.url}

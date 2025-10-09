@@ -53,7 +53,7 @@ export default function FeatureHighlight({
                   <div className="border-2 rounded-full flex justify-center items-center w-14 h-14 mx-auto ">
                     <Icon width={30} height={30} />
                   </div>
-                  <span className="text-sm font-medium text-gray-300">
+                  <span className="xl:text-sm text-xs font-medium text-gray-300">
                     {summary}
                   </span>
                 </div>
