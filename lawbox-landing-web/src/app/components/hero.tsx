@@ -7,32 +7,32 @@ export default function Hero() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // create a scoped selector helper
       const q = gsap.utils.selector(scope)
 
-      // image reveal
-      gsap.to(q('.email'), {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        ease: 'power1.out',
-        delay: 0.5,
-      })
-
-      // staggered text reveal (h1 + p)
-      gsap.fromTo(
-        q('.reveal'),
-        { opacity: 0, y: 30 },
-        {
+      requestAnimationFrame(() => {
+        gsap.to(q('.email'), {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          stagger: 0.2,
-          delay: 0.6, // gives time for layout/nav to settle
-          clearProps: 'transform',
-        },
-      )
+          duration: 0.75,
+          ease: 'power1.out',
+          delay: 0.5,
+        })
+
+        gsap.fromTo(
+          q('.reveal'),
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            stagger: 0.2,
+            delay: 0.6,
+            clearProps: 'transform',
+            immediateRender: false,
+          },
+        )
+      })
     }, scope)
 
     return () => ctx.revert()
