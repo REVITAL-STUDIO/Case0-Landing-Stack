@@ -9,80 +9,75 @@ export default function Electric() {
   useEffect(() => {
     gsap.registerPlugin(MotionPathPlugin)
 
-    const mm = gsap.matchMedia()
     const svg = svgRef.current
     if (!svg) return
 
-    const paths = Array.from(svg.getElementsByTagName('path'))
-    const rects = gsap.utils.toArray<HTMLElement>('.rect')
-    const pick = (i: number) => paths[i % paths.length]
-    const easePool = [
-      'sine.inOut',
-      'power1.inOut',
-      'power2.inOut',
-      'back.inOut(1.2)',
-    ]
+    const animateRects = () => {
+      const paths = Array.from(svg.getElementsByTagName('path'))
+      const rects = gsap.utils.toArray<HTMLElement>('.rect')
+      const easePool = [
+        'sine.inOut',
+        'power1.inOut',
+        'power2.inOut',
+        'back.inOut(1.2)',
+      ]
+      const pick = (i: number) => paths[i % paths.length]
 
-    mm.add(
-      {
-        isDesktop: '(min-width: 1024px)',
-        isTablet: '(min-width: 640px) and (max-width: 1023px)',
-        isMobile: '(max-width: 639px)',
-      },
-      (context) => {
-        const { isDesktop, isTablet, isMobile } = context.conditions!
+      rects.forEach((el, i) => {
+        const p = pick(i)
+        const duration = gsap.utils.random(3, 7)
+        const start = gsap.utils.random(0, 0.6)
+        const end = Math.min(1, start + gsap.utils.random(0.3, 0.7))
+        const ease = easePool[i % easePool.length]
 
-        rects.forEach((el, i) => {
-          const p = pick(i)
-          const duration = isDesktop
-            ? gsap.utils.random(3, 7)
-            : isTablet
-              ? gsap.utils.random(4, 8)
-              : gsap.utils.random(5, 9)
-
-          const start = gsap.utils.random(0, 0.6)
-          const end = Math.min(1, start + gsap.utils.random(0.3, 0.7))
-          const ease = easePool[i % easePool.length]
-
-          gsap.to(el, {
-            duration,
-            ease,
-            repeat: -1,
-            yoyo: true,
-            motionPath: {
-              path: p,
-              align: p,
-              autoRotate: true,
-              alignOrigin: [0.5, 0.5],
-              start,
-              end,
-            },
-          })
+        gsap.to(el, {
+          duration,
+          ease,
+          z: -10,
+          repeat: -1,
+          yoyo: true,
+          motionPath: {
+            path: p,
+            align: p,
+            autoRotate: true,
+            alignOrigin: [0.5, 0.5],
+            start,
+            end,
+          } as MotionPath.Vars,
         })
+      })
+    }
 
-        return () => gsap.killTweensOf('.rect')
-      },
-    )
+    // 🔹 initialize animation
+    animateRects()
 
-    // ✅ Cleanup everything on unmount
-    return () => mm.revert()
+    // 🔹 observe resize and re-run animation on dimension change
+    const resizeObserver = new ResizeObserver(() => {
+      gsap.killTweensOf('.rect')
+      animateRects()
+    })
+    resizeObserver.observe(svg)
+
+    return () => {
+      resizeObserver.disconnect()
+      gsap.killTweensOf('.rect')
+    }
   }, [])
 
   return (
-    <section className="fixed inset-0 h-[100svh] w-[100svw] ">
+    <section className="fixed inset-0 h-[100svh] w-[100svw] overflow-hidden">
       {Array.from({ length: 15 }).map((_, i) => (
         <div
           key={i}
           className="bg-white/50 blur-sm w-4 h-4 absolute rect"
         ></div>
       ))}
+
       <svg
         ref={svgRef}
-        className="w-full h-full absolute top-0"
-        width="3845"
-        height="2000"
+        className="absolute top-0 left-0 w-[100%] h-[100%]" // oversized canvas
         viewBox="0 0 3845 2000"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid slice" // keeps ratio and fills frame
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
