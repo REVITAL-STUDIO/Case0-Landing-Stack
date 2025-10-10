@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export default function CTABanner() {
   return (
-    <div className="w-full  text-white flex flex-col justify-center items-center  p-4 ">
+    <div className="w-full  text-white flex flex-col justify-center items-center reveal p-4 ">
       <div
         data-scroll
         data-scroll-class="is-in"
