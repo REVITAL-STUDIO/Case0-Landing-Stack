@@ -39,9 +39,9 @@ export default function Hero() {
   return (
     <section
       ref={scope}
-      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8"
+      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8 "
     >
-      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 xl:px-8">
+      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 xl:px-8 reveal">
         <h1
           data-scroll
           data-scroll-speed="0.08"
