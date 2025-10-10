@@ -24,11 +24,13 @@ export default function Nav() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       // animate the nav itself
-      gsap.fromTo(
-        scope.current,
-        { opacity: 0, y: -20 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.1 },
-      )
+      gsap.to(scope.current, {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power2.out',
+        delay: 0.1,
+      })
     }, scope)
 
     return () => ctx.revert()
@@ -44,6 +46,7 @@ export default function Nav() {
           src="/case0.png"
           alt="lawbox"
           width={100}
+          priority
           height={100}
           className=" w-full h-full object-contain"
         />

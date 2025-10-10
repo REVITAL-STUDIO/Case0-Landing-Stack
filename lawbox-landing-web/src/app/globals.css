@@ -31,3 +31,15 @@ body {
   background-repeat: no-repeat;
   background-size: 1rem;
 }
+
+.nav {
+  transform: translateY(-20px);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.email {
+  transform: translateY(200px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
