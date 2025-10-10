@@ -29,6 +29,8 @@ export default function Hero() {
           duration: 0.7,
           ease: 'power2.in',
           stagger: 0.1,
+          delay: 0.3, // 👈 key to remove flicker
+          clearProps: 'transform', // resets after animation
         },
       )
     }, scope)
@@ -41,25 +43,25 @@ export default function Hero() {
       ref={scope}
       className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8 "
     >
-      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 xl:px-8 reveal">
+      <div className="text-white xl:mt-[6%] mb-[2%] text-center xl:px-8 z-10">
         <h1
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-class="is-in"
           data-scroll-repeat
-          className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center reveal xl:mt-8"
+          className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center xl:mt-8 reveal will-change-transform"
         >
-          Supercharge your inbox{' '}
+          Supercharge your inbox
         </h1>
         <p
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-class="is-in"
           data-scroll-repeat
-          className="mt-8 xl:mt-12 text-base opacity-0 reveal px-8 leading-[2rem]"
+          className="mt-8 xl:mt-12 text-base opacity-0 px-8 leading-[2rem] reveal will-change-transform"
         >
           Automatically sort, summarize & secure your legal email. Save hours
-          every week and never miss a deadline.{' '}
+          every week and never miss a deadline.
         </p>
       </div>
       <div
