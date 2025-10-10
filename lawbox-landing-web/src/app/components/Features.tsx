@@ -75,7 +75,7 @@ export default function Features() {
           height={100}
           className="object-contain mx-auto mb-4 "
         />
-        <h1 className="flex flex-col w-full  mx-auto xl:text-4xl text-2xl mt-8 text-center font-bold">
+        <h1 className="flex flex-col w-full  mx-auto xl:text-4xl px-8 text-2xl mt-8 text-center font-bold">
           SMART FEATURES BUILT FOR THE WAY LAWYERS WORK
         </h1>
       </div>

@@ -39,11 +39,12 @@ export default function Hero() {
   return (
     <section
       ref={scope}
-      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8 "
+      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8"
     >
-      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 px-8">
+      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 xl:px-8">
         <h1
           data-scroll
+          data-scroll-class="is-in"
           data-scroll-speed="0.08"
           data-scroll-repeat
           className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center reveal xl:mt-8"
@@ -54,7 +55,7 @@ export default function Hero() {
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="mt-8 xl:mt-12 text-base opacity-0 reveal leading-[2rem]"
+          className="mt-8 xl:mt-12 text-base opacity-0 reveal px-8 leading-[2rem]"
         >
           Automatically sort, summarize & secure your legal email. Save hours
           every week and never miss a deadline.{' '}
