@@ -41,21 +41,31 @@ export default function FAQ() {
       <h2 className="xl:text-4xl text-2xl mt-[8%] mb-[4%] text-center">
         Frequently Asked Questions
       </h2>
-      <div className="max-w-3xl mx-auto p-4">
+      <div className="max-w-3xl mx-auto p-4 ">
         {faqs.map((faq, index) => (
-          <div key={index} className="py-4">
+          <div
+            key={index}
+            className={`px-8 py-4 border border-gray-700/20  mb-4 rounded-xl transform transition-transform `}
+          >
             <button
-              className="w-full flex justify-start items-center text-left cursor-pointer"
+              className="w-full flex justify-between items-center text-left cursor-pointer"
               onClick={() => toggleFAQ(index)}
             >
+              <span className="text-lg font-medium">{faq.question}</span>
+
               <span className="text-2xl font-bold cursor-pointer text-[#FF5E00] mr-6">
                 {openIndex === index ? '−' : '+'}
               </span>
-              <span className="text-lg font-medium">{faq.question}</span>
             </button>
-            {openIndex === index && (
-              <p className="mt-2 text-gray-300 ml-10">{faq.answer}</p>
-            )}
+            <div
+              className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                openIndex === index
+                  ? 'max-h-[500px] opacity-100 mt-4'
+                  : 'max-h-0 opacity-0 mt-0'
+              }`}
+            >
+              <p className="text-gray-300">{faq.answer}</p>
+            </div>
           </div>
         ))}
       </div>

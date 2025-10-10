@@ -39,14 +39,14 @@ export default function Hero() {
   return (
     <section
       ref={scope}
-      className="tracking-widest min-h-screen  flex flex-col justify-center items-center xl:px-8 "
+      className="tracking-widest flex flex-col justify-center items-center min-h-screen xl:h-auto xl:px-8 "
     >
-      <div className="text-white mt-[6%] mb-[2%]  text-center -z-10 px-8">
+      <div className="text-white xl:mt-[6%] mb-[2%]  text-center -z-10 px-8">
         <h1
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="text-3xl md:text-6xl uppercase opacity-0 relative flex justify-center items-center reveal mt-8"
+          className="text-5xl md:text-6xl uppercase opacity-0 font-bold relative flex justify-center items-center reveal xl:mt-8"
         >
           Supercharge your inbox{' '}
         </h1>
@@ -54,22 +54,24 @@ export default function Hero() {
           data-scroll
           data-scroll-speed="0.08"
           data-scroll-repeat
-          className="mt-8 xl:mt-12 text-base opacity-0 reveal "
+          className="mt-8 xl:mt-12 text-base opacity-0 reveal leading-[2rem]"
         >
-          Organize, secure, and streamline your legal inbox effortlessly.
+          Automatically sort, summarize & secure your legal email. Save hours
+          every week and never miss a deadline.{' '}
         </p>
       </div>
       <div
         data-scroll
-        data-scroll-speed="0.5"
+        data-scroll-speed="0.4"
         data-scroll-repeat
-        className="xl:w-3/4 h-[375px] md:h-[600px] w-full relative xl:overflow-hidden overflow mb-[5%] mx-auto -z-10"
+        className=" relative  mx-auto -z-10"
       >
         <Image
           src="/email.png"
           alt="Lawbox Email Plugin"
-          fill
-          className="absolute opacity-0 email object-cover  border [filter:drop-shadow(0_0_20px_#FF5E00)] inset-0 "
+          width={1200}
+          height={1200}
+          className=" opacity-0 email object-cover [filter:drop-shadow(0_0_20px_#FF5E00)] inset-0 "
         />
       </div>
     </section>
