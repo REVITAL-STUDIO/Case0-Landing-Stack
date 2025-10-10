@@ -3,7 +3,7 @@
 import gsap from 'gsap'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Contact from './Contact'
 import Waitlist from './Waitlist'
 
@@ -19,20 +19,26 @@ export default function Nav() {
     setContact((e) => !e)
   }
 
+  const scope = useRef<HTMLDivElement | null>(null)
+
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // animate the nav itself
       gsap.fromTo(
-        '.nav',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.6, ease: 'power1.in', z: 100 },
+        scope.current,
+        { opacity: 0, y: -20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', delay: 0.1 },
       )
-    })
+    }, scope)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section className="nav flex items-center justify-between pt-8 px-8 ">
+    <section
+      ref={scope}
+      className="nav opacity-0 flex items-center justify-between pt-8 px-8 z-20 will-change-transform"
+    >
       <Link href="/" className="z-40 w-fit h-fit ">
         <Image
           src="/case0.png"
@@ -49,13 +55,6 @@ export default function Nav() {
         >
           Reserve
         </button>
-        {/* <button
-          onClick={openContactPage}
-          className="text-black uppercase px-6 py-3 h-fit cursor-pointer bg-white rounded-full shadow-lg hidden xl:block
-           [filter:drop-shadow(0_0_8px_#FF5E00)]"
-        >
-          Contact Us
-        </button> */}
       </div>
 
       <Waitlist wait={wait} openList={openWaitList} />
