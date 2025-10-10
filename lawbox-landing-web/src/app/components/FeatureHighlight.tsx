@@ -27,7 +27,7 @@ export default function FeatureHighlight({
           data-scroll-class="is-in"
           data-scroll-speed="0.12"
           data-scroll-repeat
-          className="p-8 relative max-w-6xl mx-auto  xl:flex gap-x-16 rounded-xl  show"
+          className="p-8 relative max-w-6xl mx-auto  xl:flex gap-x-16 rounded-xl"
         >
           <div className="absolute z-10 w-full h-full rounded-xl top-0 left-0   p-6"></div>
 
