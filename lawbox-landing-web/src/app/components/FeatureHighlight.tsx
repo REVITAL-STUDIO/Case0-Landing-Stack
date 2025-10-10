@@ -47,10 +47,10 @@ export default function FeatureHighlight({
               {icons.map(({ icon: Icon, summary }, i) => (
                 <div
                   key={i}
-                  className="transform z-10 transition-transform duration-300 flex flex-col gap-y-6 ease-in-out xl:hover:scale-110"
+                  className=" z-10  flex flex-col gap-y-6 ease-in-out "
                 >
                   {' '}
-                  <div className="border-2 rounded-full flex justify-center items-center w-14 h-14 mx-auto ">
+                  <div className="border border-gray-500 rounded-full transform bg-gradient-to-b from-gray-700 to-black shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] hover:shadow-[0_8px_32px_0_rgba(251,191,36,0.6)] transition-transform duration-300 xl:hover:scale-110 flex justify-center items-center w-14 h-14 mx-auto ">
                     <Icon width={30} height={30} />
                   </div>
                   <span className="xl:text-sm text-xs font-medium text-gray-300">
