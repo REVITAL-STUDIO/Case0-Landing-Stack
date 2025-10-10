@@ -45,7 +45,7 @@ export default function FAQ() {
         {faqs.map((faq, index) => (
           <div
             key={index}
-            className={`px-8 py-4 border border-gray-700/20  mb-4 rounded-xl transform transition-transform `}
+            className={`xl:px-8 py-4 border border-gray-700/20  mb-4 rounded-xl transform transition-transform `}
           >
             <button
               className="w-full flex justify-between items-center text-left cursor-pointer"
@@ -54,7 +54,7 @@ export default function FAQ() {
               <span className="text-lg font-medium">{faq.question}</span>
 
               <span className="text-2xl font-bold cursor-pointer text-[#FF5E00] mr-6">
-                {openIndex === index ? '−' : '+'}
+                {openIndex === index ? '-' : '+'}
               </span>
             </button>
             <div

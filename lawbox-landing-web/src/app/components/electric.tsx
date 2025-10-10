@@ -23,66 +23,49 @@ export default function Electric() {
       'back.inOut(1.2)',
     ]
 
-    const createAnimations = () => {
-      mm.add(
-        {
-          isDesktop: '(min-width: 1024px)',
-          isTablet: '(min-width: 640px) and (max-width: 1023px)',
-          isMobile: '(max-width: 639px)',
-        },
-        (context) => {
-          const { isDesktop, isTablet, isMobile } = context.conditions!
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        isTablet: '(min-width: 640px) and (max-width: 1023px)',
+        isMobile: '(max-width: 639px)',
+      },
+      (context) => {
+        const { isDesktop, isTablet, isMobile } = context.conditions!
 
-          rects.forEach((el, i) => {
-            const p = pick(i)
-            const duration = isDesktop
-              ? gsap.utils.random(3, 7)
-              : isTablet
-                ? gsap.utils.random(4, 8)
-                : gsap.utils.random(5, 9)
+        rects.forEach((el, i) => {
+          const p = pick(i)
+          const duration = isDesktop
+            ? gsap.utils.random(3, 7)
+            : isTablet
+              ? gsap.utils.random(4, 8)
+              : gsap.utils.random(5, 9)
 
-            const start = gsap.utils.random(0, 0.6)
-            const end = Math.min(1, start + gsap.utils.random(0.3, 0.7))
-            const ease = easePool[i % easePool.length]
+          const start = gsap.utils.random(0, 0.6)
+          const end = Math.min(1, start + gsap.utils.random(0.3, 0.7))
+          const ease = easePool[i % easePool.length]
 
-            gsap.to(el, {
-              duration,
-              ease,
-              z: -10,
-              repeat: -1,
-              yoyo: true,
-              motionPath: {
-                path: p,
-                align: p,
-                autoRotate: true,
-                alignOrigin: [0.5, 0.5],
-                start,
-                end,
-              },
-            })
+          gsap.to(el, {
+            duration,
+            ease,
+            repeat: -1,
+            yoyo: true,
+            motionPath: {
+              path: p,
+              align: p,
+              autoRotate: true,
+              alignOrigin: [0.5, 0.5],
+              start,
+              end,
+            },
           })
+        })
 
-          return () => gsap.killTweensOf('.rect')
-        },
-      )
-    }
+        return () => gsap.killTweensOf('.rect')
+      },
+    )
 
-    // Initialize once
-    createAnimations()
-
-    // 🧠 Re-run on every resize
-    const handleResize = () => {
-      mm.revert()
-      createAnimations()
-    }
-
-    window.addEventListener('resize', handleResize)
-
-    // Cleanup
-    return () => {
-      window.removeEventListener('resize', handleResize)
-      mm.revert()
-    }
+    // ✅ Cleanup everything on unmount
+    return () => mm.revert()
   }, [])
 
   return (
